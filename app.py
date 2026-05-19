@@ -1,60 +1,57 @@
 import streamlit as st
 import time
 
-# -----------------------------
+# -----------------------------------
 # PAGE CONFIG
-# -----------------------------
-st.set_page_config(page_title="Momentum Visualisation", layout="wide")
+# -----------------------------------
+st.set_page_config(page_title="Momentum Car Animation", layout="wide")
 
 st.title("🚗 Momentum Visualisation")
-st.write("Change Mass (m) and Velocity (v) to see momentum effect visually.")
 
-# -----------------------------
-# SIDEBAR CONTROLS
-# -----------------------------
+st.write("Mass (m) aur Velocity (v) change karo aur car ka motion dekho.")
+
+# -----------------------------------
+# SIDEBAR
+# -----------------------------------
 st.sidebar.header("Controls")
 
 mass = st.sidebar.slider("Mass (kg)", 100, 5000, 1000, 100)
 
-velocity = st.sidebar.slider("Velocity (m/s)", 1, 50, 10, 1)
+velocity = st.sidebar.slider("Velocity (m/s)", 1, 100, 20, 1)
 
-# -----------------------------
-# MOMENTUM CALCULATION
-# -----------------------------
+# -----------------------------------
+# MOMENTUM
+# -----------------------------------
 momentum = mass * velocity
-
-st.subheader("📘 Formula")
 
 st.latex(r"p = mv")
 
-st.write(f"### Momentum = {momentum} kg·m/s")
+st.subheader(f"Momentum = {momentum} kg·m/s")
 
-# -----------------------------
-# VISUAL EXPLANATION
-# -----------------------------
-if momentum < 10000:
-    status = "🟢 Low Momentum"
+# -----------------------------------
+# MOMENTUM STATUS
+# -----------------------------------
+if momentum < 15000:
+    st.success("🟢 Low Momentum")
 elif momentum < 50000:
-    status = "🟡 Medium Momentum"
+    st.warning("🟡 Medium Momentum")
 else:
-    status = "🔴 High Momentum"
+    st.error("🔴 High Momentum")
 
-st.write(f"## {status}")
-
-# -----------------------------
-# ROAD AREA
-# -----------------------------
+# -----------------------------------
+# ROAD + CAR CONTAINER
+# -----------------------------------
 road = st.empty()
 
-# Speed control
-delay = max(0.01, 0.1 - (velocity / 600))
+# Animation speed
+speed = max(0.01, 0.12 - (velocity / 1000))
 
-# Distance based on momentum
-distance = min(100, int(momentum / 1000))
+# Travel distance
+distance = min(90, int(momentum / 1000))
 
-# -----------------------------
+# -----------------------------------
 # CAR ANIMATION
-# -----------------------------
+# -----------------------------------
 for i in range(distance):
 
     road.markdown(
@@ -62,34 +59,54 @@ for i in range(distance):
         <div style="
             position: relative;
             width: 100%;
-            height: 120px;
-            background-color: #444;
-            border-radius: 10px;
+            height: 180px;
+            background-color: #2c2c2c;
+            border-radius: 15px;
             overflow: hidden;
+            margin-top: 20px;
         ">
+
+            <!-- Sky -->
+            <div style="
+                position:absolute;
+                width:100%;
+                height:80px;
+                background-color:#87CEEB;
+            ">
+            </div>
+
+            <!-- Road -->
+            <div style="
+                position:absolute;
+                bottom:0;
+                width:100%;
+                height:100px;
+                background-color:#555;
+            ">
+            </div>
 
             <!-- Road Line -->
             <div style="
-                position: absolute;
-                top: 55px;
-                width: 100%;
-                height: 10px;
+                position:absolute;
+                bottom:45px;
+                width:100%;
+                height:10px;
                 background: repeating-linear-gradient(
                     to right,
                     white 0px,
-                    white 40px,
-                    transparent 40px,
-                    transparent 80px
+                    white 50px,
+                    transparent 50px,
+                    transparent 100px
                 );
-            "></div>
+            ">
+            </div>
 
             <!-- Car -->
             <div style="
-                position: absolute;
-                left: {i}%;
-                top: 30px;
-                font-size: 50px;
-                transition: 0.05s;
+                position:absolute;
+                left:{i}%;
+                bottom:40px;
+                font-size:70px;
             ">
                 🚗
             </div>
@@ -99,29 +116,29 @@ for i in range(distance):
         unsafe_allow_html=True
     )
 
-    time.sleep(delay)
+    time.sleep(speed)
 
-# -----------------------------
+# -----------------------------------
 # EXPLANATION
-# -----------------------------
-st.subheader("📖 Explanation")
+# -----------------------------------
+st.subheader("📘 Explanation")
 
 st.write("""
-- More Mass → More Momentum  
-- More Velocity → More Momentum  
-- Faster velocity makes car move faster visually  
-- Bigger momentum makes car travel longer distance  
+- Mass increase → Momentum increase  
+- Velocity increase → Momentum increase  
+- Fast velocity → Car fast move karegi  
+- High momentum → Car zyada distance travel karegi  
 """)
 
-# -----------------------------
+# -----------------------------------
 # SUPER IMPORTANT
-# -----------------------------
+# -----------------------------------
 st.error("""
 SUPER-IMPORTANT:
 
 Momentum = Mass × Velocity
 
-If:
-- Mass increases → Momentum increases
-- Velocity increases → Momentum increases
+Agar:
+- Mass badhega → Momentum badhega
+- Velocity badhegi → Momentum badhega
 """)
