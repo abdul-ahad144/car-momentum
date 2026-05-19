@@ -9,7 +9,7 @@ st.set_page_config(page_title="Momentum Car", layout="wide")
 st.title("🚗 Momentum Visualisation")
 
 # --------------------------------
-# SIDEBAR
+# SLIDERS
 # --------------------------------
 mass = st.sidebar.slider("Mass (kg)", 100, 5000, 1000)
 
@@ -25,11 +25,11 @@ st.latex("p = mv")
 st.subheader(f"Momentum = {momentum} kg·m/s")
 
 # --------------------------------
-# RESPONSIVE SPEED
+# SPEED CONTROL
 # --------------------------------
-# More velocity = less duration = faster car
+# Higher velocity = faster road movement
 
-animation_duration = max(1, 12 - (velocity / 10))
+road_speed = max(0.5, 5 - velocity / 20)
 
 # --------------------------------
 # HTML
@@ -50,7 +50,7 @@ body {{
 .container {{
     position:relative;
     width:100%;
-    height:250px;
+    height:260px;
     background:skyblue;
     border-radius:20px;
     overflow:hidden;
@@ -67,8 +67,9 @@ body {{
 .lines {{
     position:absolute;
     bottom:45px;
-    width:100%;
+    width:200%;
     height:10px;
+
     background: repeating-linear-gradient(
         to right,
         white 0px,
@@ -76,28 +77,25 @@ body {{
         transparent 40px,
         transparent 80px
     );
+
+    animation: roadMove {road_speed}s linear infinite;
 }}
 
 .car {{
     position:absolute;
     bottom:35px;
-    left:-120px;
-    font-size:80px;
-
-    animation-name: moveForward;
-    animation-duration: {animation_duration}s;
-    animation-timing-function: linear;
-    animation-fill-mode: forwards;
+    left:45%;
+    font-size:90px;
 }}
 
-@keyframes moveForward {{
+@keyframes roadMove {{
 
     from {{
-        left:-120px;
+        transform: translateX(0);
     }}
 
     to {{
-        left:100%;
+        transform: translateX(-50%);
     }}
 }}
 
@@ -123,9 +121,9 @@ body {{
 """
 
 # --------------------------------
-# SHOW HTML
+# SHOW COMPONENT
 # --------------------------------
-components.html(html_code, height=260)
+components.html(html_code, height=270)
 
 # --------------------------------
 # EXPLANATION
@@ -137,8 +135,9 @@ st.write(f"""
 - Velocity = {velocity} m/s
 - Momentum = {momentum}
 
-### Visual Logic
-- Velocity badhegi → gadi fast chalegi
-- Mass badhega → momentum increase hoga
-- Momentum zyada → powerful motion
+### Visual Behaviour
+- Velocity badhegi → road fast move karega
+- Car stable rahegi
+- Real driving jaisa effect aayega
+- Car ab back nahi jayegi
 """)
