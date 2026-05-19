@@ -25,11 +25,11 @@ st.latex("p = mv")
 st.subheader(f"Momentum = {momentum} kg·m/s")
 
 # --------------------------------
-# SPEED CONTROL
+# SPEED
 # --------------------------------
-# Higher velocity = faster road movement
+# More velocity = faster movement
 
-road_speed = max(0.5, 5 - velocity / 20)
+car_speed = max(1, 12 - velocity / 10)
 
 # --------------------------------
 # HTML
@@ -67,7 +67,7 @@ body {{
 .lines {{
     position:absolute;
     bottom:45px;
-    width:200%;
+    width:100%;
     height:10px;
 
     background: repeating-linear-gradient(
@@ -77,25 +77,25 @@ body {{
         transparent 40px,
         transparent 80px
     );
-
-    animation: roadMove {road_speed}s linear infinite;
 }}
 
 .car {{
     position:absolute;
     bottom:35px;
-    left:45%;
+    left:100%;
     font-size:90px;
+
+    animation: moveCar {car_speed}s linear infinite;
 }}
 
-@keyframes roadMove {{
+@keyframes moveCar {{
 
     from {{
-        transform: translateX(0);
+        left:100%;
     }}
 
     to {{
-        transform: translateX(-50%);
+        left:-120px;
     }}
 }}
 
@@ -135,9 +135,8 @@ st.write(f"""
 - Velocity = {velocity} m/s
 - Momentum = {momentum}
 
-### Visual Behaviour
-- Velocity badhegi → road fast move karega
-- Car stable rahegi
-- Real driving jaisa effect aayega
-- Car ab back nahi jayegi
+### Visual Logic
+- Car right se left move karegi
+- Velocity badhegi → car fast chalegi
+- Mass badhega → momentum increase hoga
 """)
