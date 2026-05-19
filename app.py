@@ -1,16 +1,15 @@
 import streamlit as st
 import streamlit.components.v1 as components
-import time
 
 # --------------------------------
-# PAGE CONFIG
+# PAGE
 # --------------------------------
-st.set_page_config(page_title="Momentum Visualisation", layout="wide")
+st.set_page_config(page_title="Momentum Car", layout="wide")
 
 st.title("🚗 Momentum Visualisation")
 
 # --------------------------------
-# SLIDERS
+# SIDEBAR
 # --------------------------------
 mass = st.sidebar.slider("Mass (kg)", 100, 5000, 1000)
 
@@ -26,41 +25,50 @@ st.latex("p = mv")
 st.subheader(f"Momentum = {momentum} kg·m/s")
 
 # --------------------------------
-# ANIMATION VALUES
+# RESPONSIVE SPEED
 # --------------------------------
-speed = velocity * 5
+# More velocity = less duration = faster car
+
+animation_duration = max(1, 12 - (velocity / 10))
 
 # --------------------------------
-# HTML + CSS + JS
+# HTML
 # --------------------------------
 html_code = f"""
 <!DOCTYPE html>
 <html>
+
 <head>
+
 <style>
 
+body {{
+    margin:0;
+    overflow:hidden;
+}}
+
 .container {{
-    position: relative;
-    width: 100%;
-    height: 250px;
-    background: skyblue;
-    overflow: hidden;
-    border-radius: 15px;
+    position:relative;
+    width:100%;
+    height:250px;
+    background:skyblue;
+    border-radius:20px;
+    overflow:hidden;
 }}
 
 .road {{
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 100px;
-    background: #444;
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:100px;
+    background:#444;
 }}
 
-.line {{
-    position: absolute;
-    bottom: 45px;
-    width: 100%;
-    height: 10px;
+.lines {{
+    position:absolute;
+    bottom:45px;
+    width:100%;
+    height:10px;
     background: repeating-linear-gradient(
         to right,
         white 0px,
@@ -71,25 +79,30 @@ html_code = f"""
 }}
 
 .car {{
-    position: absolute;
-    bottom: 35px;
-    left: -100px;
-    font-size: 80px;
+    position:absolute;
+    bottom:35px;
+    left:-120px;
+    font-size:80px;
 
-    animation: moveCar {speed}s linear infinite;
+    animation-name: moveForward;
+    animation-duration: {animation_duration}s;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
 }}
 
-@keyframes moveCar {{
+@keyframes moveForward {{
+
     from {{
-        left: -100px;
+        left:-120px;
     }}
 
     to {{
-        left: 100%;
+        left:100%;
     }}
 }}
 
 </style>
+
 </head>
 
 <body>
@@ -98,13 +111,14 @@ html_code = f"""
 
     <div class="road"></div>
 
-    <div class="line"></div>
+    <div class="lines"></div>
 
     <div class="car">🚗</div>
 
 </div>
 
 </body>
+
 </html>
 """
 
@@ -123,7 +137,8 @@ st.write(f"""
 - Velocity = {velocity} m/s
 - Momentum = {momentum}
 
-Velocity badhegi → Car fast move karegi
-
-Mass aur velocity dono badhenge → Momentum badhega
+### Visual Logic
+- Velocity badhegi → gadi fast chalegi
+- Mass badhega → momentum increase hoga
+- Momentum zyada → powerful motion
 """)
